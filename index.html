@@ -37,6 +37,7 @@
 }
 
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{
   margin:0; background:var(--bg); color:var(--ink);
   font-family:var(--sans); font-size:17px; line-height:1.5;
@@ -139,14 +140,14 @@ input,select,textarea{background:var(--surface-2);border:1px solid var(--line);b
 
 /* Mode chambre LED romantique */
 body.romance{
-  --bg:#12081f; --surface:#1d0f2e; --surface-2:#271542; --ink:#f5ecff; --muted:#b59ad6; --line:#3f2468;
-  --accent:#c084fc; --accent-ink:#1a0a2b; --accent-soft:#3a1d5e; --teal:#e879f9;
-  --shadow:0 0 0 1px rgba(192,132,252,.15),0 0 28px rgba(168,85,247,.35);
-  background:radial-gradient(ellipse at 50% -10%,#3b0764 0%,#12081f 62%) fixed;
+  --bg:#2b1d45; --surface:#3a2757; --surface-2:#4a3266; --ink:#fff3e4; --muted:#e0bcd6; --line:#6a4c86;
+  --accent:#ffb38a; --accent-ink:#2a1420; --accent-soft:#4f3363; --teal:#ffd58a;
+  --shadow:0 18px 50px rgba(30,15,50,.45);
+  background:linear-gradient(180deg,#5f56a6 0%,#b98bc6 35%,#f3a6a0 65%,#ffd29c 88%,#fff0cc 100%) fixed;
 }
 .led-strip{position:fixed;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,transparent,#c084fc,#e879f9,#a855f7,transparent);box-shadow:0 0 18px #a855f7,0 0 40px #7e22ce;opacity:0;pointer-events:none;transition:opacity .6s;z-index:5}
 .led-strip.bottom{top:auto;bottom:0}
-body.romance .led-strip{opacity:1;animation:led 4s ease-in-out infinite}
+body.romance .led-strip{opacity:0}
 @keyframes led{0%,100%{filter:brightness(.85)}50%{filter:brightness(1.3)}}
 @media (prefers-reduced-motion: reduce){ body.romance .led-strip{animation:none} }
 
@@ -208,6 +209,55 @@ body.romance .led-strip{opacity:1;animation:led 4s ease-in-out infinite}
   .arm,.worker,.cone,.brick,.spark{animation:none}
   .brick{opacity:1}
 }
+body.romance .romance-panel > .cal-head,
+body.romance .romance-panel > .wd,
+body.romance .romance-panel > #free-grid,
+body.romance .romance-panel > #free-detail,
+body.romance .romance-panel > p.sub{display:none}
+/* Scène de nuit : vue en diagonale, néon, flaque */
+.stage{position:relative;overflow:hidden;border-radius:18px;background:#05070b;border:1px solid #1d2735;box-shadow:inset 0 0 70px rgba(0,0,0,.75);margin-bottom:16px}
+.stage svg{display:block;width:100%;height:auto}
+.neon-glow{animation:flicker 6s infinite}
+.fall{transform-box:view-box;opacity:0;animation:fall 1.8s ease-in infinite}
+.fall.r{animation-delay:.9s}
+@keyframes fall{0%{opacity:0;transform:translateY(0)}15%{opacity:1}85%{opacity:1;transform:translateY(74px)}100%{opacity:0;transform:translateY(80px)}}
+.stream{fill:none;stroke:#9fe9ff;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:6 10;animation:flow 1.6s linear infinite}
+.stream.r{animation-delay:.6s}
+.drip{animation:drip 1.6s ease-in infinite}
+.drip.r{animation-delay:.8s}
+.rain line{animation:rain .9s linear infinite}
+.pool-ring{transform-box:fill-box;transform-origin:center;animation:ringpulse 2.4s ease-out infinite}
+@keyframes flow{to{stroke-dashoffset:-32}}
+@keyframes drip{0%{opacity:0;transform:translateY(0)}20%{opacity:1}90%{opacity:1;transform:translateY(12px)}100%{opacity:0;transform:translateY(14px)}}
+@keyframes rain{from{transform:translateY(-30px)}to{transform:translateY(260px)}}
+@keyframes ringpulse{0%{opacity:.6;transform:scale(.4)}100%{opacity:0;transform:scale(2.2)}}
+@keyframes flicker{0%,18%,22%,62%,66%,100%{opacity:1}20%,64%{opacity:.55}}
+@media (prefers-reduced-motion: reduce){
+  .stream,.drip,.rain line,.pool-ring,.neon-glow{animation:none}
+  .drip{opacity:0}
+}
+.hero{transform-box:view-box;transform-origin:180px 150px;animation:sob .6s ease-in-out infinite}
+.head{transform-box:view-box;transform-origin:180px 96px;animation:headnod 1.2s ease-in-out infinite}
+.sparkle{transform-box:fill-box;transform-origin:center;animation:twinkle 1.6s ease-in-out infinite}
+.sparkle.b{animation-delay:.8s}
+.splash{transform-box:fill-box;transform-origin:center;animation:splash 2.2s ease-out infinite}
+.splash.b{animation-delay:1.1s}
+@keyframes sob{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-1.5px) rotate(-.6deg)}75%{transform:translateX(1.5px) rotate(.6deg)}}
+@keyframes headnod{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.2)}50%{opacity:1;transform:scale(1)}}
+@keyframes splash{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(2.2)}}
+.dusk{width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(30,15,50,.45);margin-bottom:16px}
+.dusk svg{display:block;width:100%;height:100%}
+.beam{animation:beam 4s ease-in-out infinite}
+.sparkle{animation:twinkle 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.drift{transform-box:view-box;animation:drift 16s ease-in-out infinite alternate}
+@keyframes beam{0%,100%{opacity:.75}50%{opacity:1}}
+@keyframes twinkle{0%,100%{opacity:.5;transform:scale(.9)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes drift{from{transform:translateX(-30px)}to{transform:translateX(30px)}}
+@media (prefers-reduced-motion: reduce){ .beam,.sparkle,.drift{animation:none} }
+.kittens{max-width:600px;margin:0 auto 22px}
+.kittens video{width:100%;border-radius:16px;display:block;box-shadow:var(--shadow);background:#000}
+.kittens button{margin-top:12px}
 .cry-scene{text-align:center;margin-bottom:12px}
 .cry-scene p{color:var(--muted);margin:0;font-size:17px}
 .cry-scene .dots span{color:var(--accent)}
@@ -296,24 +346,10 @@ dialog label{display:grid;gap:4px;font-size:14px;color:var(--muted);font-weight:
   <!-- TEMPS LIBRES COMMUNS (visible seulement avec l'ambiance) -->
   <section id="romance-panel" class="panel romance-panel" aria-label="Nos temps libres" hidden>
     <div class="cry-scene">
-      <svg class="site" viewBox="0 0 320 170" role="img" aria-label="Un homme allongé par terre qui pleure, une flaque de larmes autour de lui">
-        <rect x="10" y="152" width="300" height="3" rx="1.5" fill="currentColor" opacity=".3"/>
-        <!-- flaque de larmes -->
-        <ellipse class="puddle" cx="128" cy="149" rx="92" ry="6" fill="#7ea6ff" fill-opacity=".38"/>
-        <ellipse class="ripple" cx="104" cy="149" rx="22" ry="2.5" fill="none" stroke="#7ea6ff" stroke-width="1.2"/>
-        <!-- l'homme allongé -->
-        <rect x="108" y="131" width="78" height="14" rx="7" fill="#e0532b"/>
-        <rect x="186" y="132" width="40" height="12" rx="6" fill="#3a3a4a"/>
-        <rect x="222" y="131" width="12" height="14" rx="4" fill="#3a3a4a"/>
-        <line x1="112" y1="139" x2="124" y2="146" stroke="#f2c9a0" stroke-width="5" stroke-linecap="round"/>
-        <circle cx="96" cy="134" r="12" fill="#f2c9a0"/>
-        <path d="M84 131 Q92 118 106 127 Q98 122 90 126 Z" fill="#3a3a4a"/>
-        <path d="M88 133 L92 133 M97 133 L101 133" stroke="#3a3a4a" stroke-width="1.5" stroke-linecap="round"/>
-        <path d="M90 140 Q94 137 98 140" fill="none" stroke="#3a3a4a" stroke-width="1.4" stroke-linecap="round"/>
-        <!-- larmes qui tombent -->
-        <path class="tear" style="--d:0s" d="M89 138 q-2 4 0 6 q2 -2 0 -6 z" fill="#7ea6ff"/>
-        <path class="tear" style="--d:.8s" d="M99 138 q-2 4 0 6 q2 -2 0 -6 z" fill="#7ea6ff"/>
-      </svg>
+      <div class="kittens">
+        <video id="kittens-video" src="chatons.mp4" autoplay muted loop playsinline preload="auto" aria-label="Mes deux chatons"></video>
+        <button id="kittens-sound" class="btn small" type="button" aria-pressed="false">Activer le son</button>
+      </div>
       <p>Cette rubrique ne marche plus quand tu es tout seul<span class="dots"><span>.</span><span>.</span><span>.</span></span></p>
     </div>
     <div class="cal-head">
@@ -709,7 +745,7 @@ const FIREBASE_CONFIG = {
   function setView(v) {
     state.view = v;
     document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", String(t.dataset.view === v)));
-    for (const s of ["cal", "watch", "food", "soon"]) $("#view-" + s).hidden = s !== v;
+    applyVisibility();
     if (v === "food" && MAP) setTimeout(() => MAP.invalidateSize(), 50);
   }
 
@@ -944,8 +980,18 @@ const FIREBASE_CONFIG = {
   function setRomance(on) {
     document.body.classList.toggle("romance", on);
     $("#romance-switch").setAttribute("aria-checked", String(on));
-    $("#romance-panel").hidden = !on;
     if (on) renderFreeCal();
+    applyVisibility();
+  }
+
+  // Mode Appuie chef : seulement le bonhomme. Sinon, la section de l'onglet choisi.
+  // L'interrupteur n'apparaît que dans l'onglet Calendrier (il reste visible pour sortir du mode).
+  function applyVisibility() {
+    const on = romanceOn();
+    for (const s of ["cal", "watch", "food", "soon"]) $("#view-" + s).hidden = on || s !== state.view;
+    $(".tabs").hidden = on;
+    $("#romance-switch").hidden = !on && state.view !== "cal";
+    $("#romance-panel").hidden = !on;
   }
 
   function renderFreeCal() {
@@ -979,6 +1025,19 @@ const FIREBASE_CONFIG = {
     });
   }
 
+  // ---------- Vidéo des chatons : lecture muette, son sur demande ----------
+  function initKittens() {
+    const v = document.getElementById("kittens-video");
+    const b = document.getElementById("kittens-sound");
+    if (!v || !b) return;
+    b.addEventListener("click", () => {
+      v.muted = !v.muted;
+      if (v.paused) v.play().catch(() => {});
+      b.textContent = v.muted ? "Activer le son" : "Couper le son";
+      b.setAttribute("aria-pressed", String(!v.muted));
+    });
+  }
+
   // ---------- Démarrage ----------
   function setReadOnly() {
     $("#notice").classList.add("show");
@@ -988,6 +1047,7 @@ const FIREBASE_CONFIG = {
   function init() {
     initMap();
     initRomance();
+    initKittens();
     renderAll();
     if (!window.firebase || FIREBASE_CONFIG.apiKey.startsWith("REMPLACE")) { setReadOnly(); return; }
     firebase.initializeApp(FIREBASE_CONFIG);
